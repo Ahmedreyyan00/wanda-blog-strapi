@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: wanda-blog-strapi
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+    healthCheckPath: /admin
+
+databases:
+  - name: wanda-blog-db
+    plan: free
+    databaseName: wanda_blog
+    user: wanda_user

@@ -1,83 +1,79 @@
 # WandaExchange Blog - Deployment Guide
 
+## ⚠️ Important Note
+**Vercel is NOT suitable for Strapi backend applications.** Vercel is designed for frontend frameworks only. Use the hosting options below for your Strapi CMS.
+
 ## 🚀 Hosting Recommendations & Costs
 
 ### **Recommended Hosting Options:**
 
-#### 1. **Vercel** (Recommended) - $20/month
+#### 1. **Railway** (Recommended) - $5-10/month
 - ✅ **Easiest deployment** - Just connect GitHub repo
+- ✅ **Built-in PostgreSQL database**
 - ✅ **Automatic deployments** from Git pushes
-- ✅ **Built-in database** options
-- ✅ **Global CDN** for fast loading
-- ✅ **Image optimization** included
+- ✅ **Perfect for Strapi** applications
 - ✅ **Free tier available** for testing
+- ✅ **Docker support** included
 
-#### 2. **Railway** - $5-10/month
-- ✅ **Simple setup** with database included
-- ✅ **GitHub integration**
-- ✅ **Automatic deployments**
-- ✅ **PostgreSQL database** included
-- ✅ **Cost-effective**
+#### 2. **Render** - Free tier available
+- ✅ **Free tier** with PostgreSQL database
+- ✅ **Simple GitHub deployment**
+- ✅ **Automatic SSL certificates**
+- ✅ **Good for small projects**
+- ✅ **Docker support**
 
 #### 3. **DigitalOcean App Platform** - $12-25/month
 - ✅ **More control** over configuration
 - ✅ **Managed database** available
 - ✅ **Custom domains**
+- ✅ **Better performance**
 - ✅ **Scaling options**
 
+#### 4. **Heroku** - $7-25/month
+- ✅ **Well-documented** for Strapi
+- ✅ **Many add-ons** available
+- ✅ **Reliable hosting**
+- ✅ **PostgreSQL add-on**
+
 ### **Cost Breakdown:**
-- **Vercel**: $20/month (Pro plan) - Best for ease of use
-- **Railway**: $5-10/month - Best value for money
+- **Railway**: $5-10/month - Best value for money ⭐
+- **Render**: Free tier available - Best for testing
 - **DigitalOcean**: $12-25/month - Best for control
+- **Heroku**: $7-25/month - Most reliable
 
 **Image storage is included in all options.**
 
 ## 🛠 Deployment Steps
 
-### **Option 1: Vercel Deployment**
+### **Option 1: Railway Deployment (Recommended)**
 
 1. **Prepare your repository:**
    ```bash
    git add .
-   git commit -m "Ready for deployment"
+   git commit -m "Ready for Railway deployment"
    git push origin main
    ```
 
-2. **Connect to Vercel:**
-   - Go to [vercel.com](https://vercel.com)
-   - Import your GitHub repository
-   - Configure environment variables (see below)
-
-3. **Set Environment Variables in Vercel:**
-   ```env
-   DATABASE_CLIENT=postgres
-   DATABASE_URL=your_postgres_connection_string
-   APP_KEYS=your_app_keys_here
-   API_TOKEN_SALT=your_api_token_salt_here
-   ADMIN_JWT_SECRET=your_admin_jwt_secret_here
-   JWT_SECRET=your_jwt_secret_here
-   TRANSFER_TOKEN_SALT=your_transfer_token_salt_here
-   ```
-
-4. **Deploy:**
-   - Vercel will automatically build and deploy
-   - Your API will be available at `https://your-app.vercel.app/api`
-
-### **Option 2: Railway Deployment**
-
-1. **Connect GitHub:**
+2. **Connect GitHub:**
    - Go to [railway.app](https://railway.app)
-   - Connect your GitHub repository
-   - Railway will detect it's a Strapi app
+   - Sign up with GitHub
+   - Click "Deploy from GitHub repo"
+   - Select your `wanda-blog-strapi` repository
 
-2. **Add PostgreSQL Database:**
-   - In Railway dashboard, add PostgreSQL service
-   - Railway will provide connection string
+3. **Add PostgreSQL Database:**
+   - In Railway dashboard, click "+ New"
+   - Select "Database" → "PostgreSQL"
+   - Railway will automatically link it to your app
 
-3. **Set Environment Variables:**
+4. **Set Environment Variables:**
+   - Go to your service settings
+   - Add these environment variables:
    ```env
+   NODE_ENV=production
+   HOST=0.0.0.0
+   PORT=1337
    DATABASE_CLIENT=postgres
-   DATABASE_URL=your_railway_postgres_url
+   DATABASE_URL=${{Postgres.DATABASE_URL}}
    APP_KEYS=your_app_keys_here
    API_TOKEN_SALT=your_api_token_salt_here
    ADMIN_JWT_SECRET=your_admin_jwt_secret_here
@@ -85,9 +81,55 @@
    TRANSFER_TOKEN_SALT=your_transfer_token_salt_here
    ```
 
-4. **Deploy:**
-   - Railway will automatically deploy
+5. **Deploy:**
+   - Railway will automatically build and deploy
    - Your API will be available at `https://your-app.railway.app/api`
+   - Admin panel at `https://your-app.railway.app/admin`
+
+### **Option 2: Render Deployment**
+
+1. **Prepare your repository:**
+   ```bash
+   git add .
+   git commit -m "Ready for Render deployment"
+   git push origin main
+   ```
+
+2. **Connect GitHub:**
+   - Go to [render.com](https://render.com)
+   - Sign up with GitHub
+   - Click "New +" → "Web Service"
+   - Connect your GitHub repository
+
+3. **Configure Service:**
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npm start`
+   - **Environment**: Node
+   - **Plan**: Free (or paid for production)
+
+4. **Add PostgreSQL Database:**
+   - Click "New +" → "PostgreSQL"
+   - Choose free tier
+   - Copy the database URL
+
+5. **Set Environment Variables:**
+   ```env
+   NODE_ENV=production
+   HOST=0.0.0.0
+   PORT=10000
+   DATABASE_CLIENT=postgres
+   DATABASE_URL=your_render_postgres_url
+   APP_KEYS=your_app_keys_here
+   API_TOKEN_SALT=your_api_token_salt_here
+   ADMIN_JWT_SECRET=your_admin_jwt_secret_here
+   JWT_SECRET=your_jwt_secret_here
+   TRANSFER_TOKEN_SALT=your_transfer_token_salt_here
+   ```
+
+6. **Deploy:**
+   - Render will automatically deploy
+   - Your API will be available at `https://your-app.onrender.com/api`
+   - Admin panel at `https://your-app.onrender.com/admin`
 
 ## 🔧 Environment Variables
 
